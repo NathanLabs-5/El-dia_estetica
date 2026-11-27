@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eládia Estética | Centro de Saúde e Beleza em Londrina - PR</title>
+    <meta name="description" content="Eládia Estética em Londrina - PR. Mais de 20 anos de experiência em limpeza de pele profunda, estética corporal, bronzeamento e dermocosméticos Bel Col. Nota 4,9 no Google.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) + Plus Jakarta Sans (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração Personalizada Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: {
+                            50: '#FAF8F5',
+                            100: '#F4F0E8',
+                            200: '#E8E0D2',
+                            300: '#D5C8B3',
+                        },
+                        emerald: {
+                            deep: '#0F4C45',
+                            hover: '#0B3833',
+                            accent: '#0D9488',
+                            light: '#E6F2F0',
+                        },
+                        charcoal: {
+                            900: '#1C1917',
+                            700: '#44403C',
+                            500: '#78716C',
+                            300: '#D6D3D1',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(28, 25, 23, 0.05)',
+                        'card': '0 10px 30px -10px rgba(15, 76, 69, 0.07)',
+                        'float': '0 25px 50px -12px rgba(15, 76, 69, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1917;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .header-glass {
+            background: rgba(250, 248, 245, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatSlow 7s ease-in-out 2.5s infinite;
+        }
+
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .accordion-item.active .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C8B3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0F4C45;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-deep selection:text-white">
+
+    <!-- =====================================================================
+         1. HEADER MINIMALISTA FIXO
+    ====================================================================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 header-glass border-b border-sand-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex items-center justify-between h-20 md:h-24">
+                
+                <!-- Logo Eládia Estética -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full border border-emerald-deep/30 flex items-center justify-center bg-white group-hover:border-emerald-deep transition-colors">
+                        <span class="font-serif text-2xl font-semibold text-emerald-deep tracking-tight">E</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl tracking-[0.12em] font-semibold text-charcoal-900 leading-none">ELÁDIA ESTÉTICA</span>
+                        <span class="text-[9px] uppercase tracking-[0.22em] text-charcoal-500 mt-1">Centro de Saúde e Beleza • Londrina</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden lg:flex items-center gap-9">
+                    <a href="#tratamentos" class="text-sm font-medium text-charcoal-700 hover:text-emerald-deep transition-colors">Tratamentos</a>
+                    <a href="#sobre" class="text-sm font-medium text-charcoal-700 hover:text-emerald-deep transition-colors">Sobre Eládia</a>
+                    <a href="#avaliacoes" class="text-sm font-medium text-charcoal-700 hover:text-emerald-deep transition-colors">Avaliações</a>
+                    <a href="#localizacao" class="text-sm font-medium text-charcoal-700 hover:text-emerald-deep transition-colors">Localização</a>
+                </nav>
+
+                <!-- CTA Principal & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#localizacao" class="hidden sm:inline-flex items-center gap-2 bg-emerald-deep hover:bg-emerald-hover text-white text-xs sm:text-sm font-medium px-6 py-3 rounded-full shadow-sm hover:shadow transition-all duration-300">
+                        <span>Agendar Horário</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-full border border-sand-200 bg-white text-charcoal-900 hover:border-emerald-deep transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gaveta Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-sand-50 border-b border-sand-200 px-6 pt-4 pb-8 space-y-4">
+            <nav class="flex flex-col space-y-3">
+                <a href="#tratamentos" class="mobile-nav-link py-2 text-base font-medium text-charcoal-900 border-b border-sand-200/60">Tratamentos</a>
+                <a href="#simulador" class="mobile-nav-link py-2 text-base font-medium text-charcoal-900 border-b border-sand-200/60">Simulador de Protocolo</a>
+                <a href="#sobre" class="mobile-nav-link py-2 text-base font-medium text-charcoal-900 border-b border-sand-200/60">Sobre Eládia & Bel Col</a>
+                <a href="#avaliacoes" class="mobile-nav-link py-2 text-base font-medium text-charcoal-900 border-b border-sand-200/60">Avaliações (4,9 ★)</a>
+                <a href="#localizacao" class="mobile-nav-link py-2 text-base font-medium text-charcoal-900">Localização & Contato</a>
+            </nav>
+            <div class="pt-2">
+                <a href="#localizacao" class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-emerald-deep text-white text-sm font-medium px-6 py-3.5 rounded-full">
+                    <span>Agendar Horário</span>
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. HERO SECTION EDITORIAL ASSIMÉTRICA
+        ====================================================================== -->
+        <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <div class="absolute top-20 right-0 -z-10 w-[500px] h-[500px] bg-emerald-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-sand-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- Coluna de Texto Editorial (7 colunas) -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <!-- Badge Google Maps Real -->
+                        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-sand-200 shadow-2xs">
+                            <span class="flex items-center gap-1 text-xs font-semibold text-emerald-deep">
+                                4,9 <i data-lucide="star" class="w-3.5 h-3.5 fill-emerald-accent text-emerald-accent"></i>
+                            </span>
+                            <span class="text-xs text-charcoal-700 font-medium">(92 avaliações no Google)</span>
+                            <span class="text-sand-300">•</span>
+                            <span class="text-xs font-medium text-charcoal-700">Vila Larsen 1, Londrina</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-serif font-medium text-charcoal-900 leading-[1.08] tracking-tight">
+                            Estética avançada com mais de <span class="italic font-normal text-emerald-deep">20 anos de excelência</span> e cuidado individualizado.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-charcoal-700 font-light leading-relaxed max-w-2xl">
+                            Localizada junto à <strong class="font-medium text-charcoal-900">Bel Col Tecnologia Cosmética</strong> em Londrina, a <strong class="font-medium text-charcoal-900">Eládia Estética</strong> une dermocosméticos de alta performance, limpeza de pele profunda, protocolos corporais integrados e consultoria home care sob medida para a sua pele.
+                        </p>
+
+                        <!-- Botões de Ação -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                            <a href="#localizacao" class="inline-flex items-center justify-center gap-2.5 bg-emerald-deep hover:bg-emerald-hover text-white font-medium text-sm px-8 py-4 rounded-full shadow-card transition-all duration-300 transform hover:-translate-y-0.5">
+                                <span>Agendar Avaliação</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#tratamentos" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-sand-100 text-charcoal-900 border border-sand-300 font-medium text-sm px-8 py-4 rounded-full transition-all duration-300">
+                                <span>Conhecer Protocolos</span>
+                            </a>
+                        </div>
+
+                        <!-- Indicadores de Autoridade Reais -->
+                        <div class="pt-8 border-t border-sand-200 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+                            <div>
+                                <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900">+20 anos</p>
+                                <p class="text-xs text-charcoal-500 mt-0.5">De trajetória reconhecida em Londrina - PR</p>
+                            </div>
+                            <div class="border-l border-sand-200 pl-4 sm:pl-8">
+                                <p class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-deep">Bel Col</p>
+                                <p class="text-xs text-charcoal-500 mt-0.5">Tecnologia cosmética de alta performance</p>
+                            </div>
+                            <div class="border-l border-sand-200 pl-4 sm:pl-8">
+                                <div class="flex items-center gap-1">
+                                    <p class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900">4,9</p>
+                                    <i data-lucide="star" class="w-4 h-4 fill-emerald-accent text-emerald-accent"></i>
+                                </div>
+                                <p class="text-xs text-charcoal-500 mt-0.5">92 avaliações reais verificadas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Visual com Composição Editorial & Card Flutuante (5 colunas) -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Moldura Principal -->
+                            <div class="relative rounded-[2rem] overflow-hidden bg-sand-200 aspect-[4/5] shadow-soft border border-white">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85" 
+                                    onerror="this.src='https://placehold.co/800x1000/E8E0D2/0F4C45?text=Eladia+Estetica'"
+                                    alt="Cuidados faciais e dermocosméticos na Eládia Estética em Londrina" 
+                                    class="w-full h-full object-cover object-center scale-105 hover:scale-100 transition-transform duration-1000"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 via-transparent to-transparent"></div>
+                                
+                                <!-- Legenda interna -->
+                                <div class="absolute bottom-6 left-6 right-6 text-white">
+                                    <p class="text-[11px] uppercase tracking-[0.2em] text-white/85">Centro de Saúde e Beleza</p>
+                                    <p class="font-serif text-xl italic">Eládia • Esteticista Especialista em Londrina</p>
+                                </div>
+                            </div>
+
+                            <!-- Card Flutuante 1 (Superior Esquerdo) -->
+                            <div class="hidden sm:flex animate-float-slow absolute -left-8 top-10 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-float border border-sand-200/80 items-center gap-3.5 max-w-[245px]">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-light text-emerald-deep flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-charcoal-900">Bel Col Tecnologia</p>
+                                    <p class="text-[11px] text-charcoal-500 leading-tight mt-0.5">Ativos dermocosméticos de altíssima qualidade</p>
+                                </div>
+                            </div>
+
+                            <!-- Card Flutuante 2 (Inferior Direito) -->
+                            <div class="animate-float-delayed absolute -right-3 sm:-right-6 -bottom-6 bg-white p-4 sm:p-5 rounded-2xl shadow-float border border-sand-200/80 max-w-[260px]">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-deep bg-emerald-light px-2.5 py-0.5 rounded-full">Atendimento Exclusivo</span>
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-accent"></i>
+                                </div>
+                                <p class="font-serif text-lg font-semibold text-charcoal-900 leading-snug">Consultoria Home Care</p>
+                                <p class="text-xs text-charcoal-500 mt-1">Orientação personalizada para manter os resultados da clínica em casa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. CATÁLOGO INTERATIVO DE TRATAMENTOS
+        ====================================================================== -->
+        <section id="tratamentos" class="py-24 lg:py-32 bg-white border-y border-sand-200/70 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <!-- Cabeçalho da Seção & Filtros -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Protocolos & Serviços</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-medium text-charcoal-900 mt-3 leading-tight">
+                            Tratamentos personalizados para rosto, corpo e bem-estar.
+                        </h2>
+                    </div>
+
+                    <!-- Botões de Filtro por Categoria -->
+                    <div class="inline-flex flex-wrap gap-2 bg-sand-50 p-1.5 rounded-full border border-sand-200 self-start md:self-auto" role="tablist">
+                        <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-emerald-deep text-white shadow-xs">
+                            Todos
+                        </button>
+                        <button data-filter="facial" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition-all duration-300">
+                            Facial
+                        </button>
+                        <button data-filter="corporal" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition-all duration-300">
+                            Corporal
+                        </button>
+                        <button data-filter="bronze" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-charcoal-700 hover:text-charcoal-900 transition-all duration-300">
+                            Bronze & Bem-Estar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid de Cards de Tratamentos -->
+                <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Injetado dinamicamente via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. SIMULADOR INTERATIVO DE PROTOCOLO IDEAL (QUIZ DE 2 PASSOS)
+        ====================================================================== -->
+        <section id="simulador" class="py-24 lg:py-32 bg-sand-50 border-b border-sand-200/70 scroll-mt-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-sand-200 shadow-soft">
+                    
+                    <div class="max-w-2xl mx-auto text-center mb-10">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Consultoria Guiada</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-medium text-charcoal-900 mt-3">
+                            Descubra o protocolo ideal para você
+                        </h2>
+                        <p class="text-charcoal-700 font-light mt-3 text-sm sm:text-base">
+                            Responda 2 perguntas rápidas e veja a recomendação personalizada da Eládia Estética para a sua rotina.
+                        </p>
+                    </div>
+
+                    <!-- Barra de Progresso do Quiz -->
+                    <div class="max-w-md mx-auto mb-10">
+                        <div class="flex items-center justify-between text-xs font-medium text-charcoal-500 mb-2">
+                            <span id="quiz-step-label" class="text-emerald-deep font-semibold">Passo 1 de 2: Seu objetivo principal</span>
+                            <span id="quiz-percent">50%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-sand-100 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-emerald-deep transition-all duration-500 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 1: Objetivo Principal -->
+                    <div id="quiz-step-1" class="space-y-6">
+                        <p class="text-center font-serif text-2xl text-charcoal-900">Qual é o seu foco principal neste momento?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button type="button" data-objective="facial" class="quiz-obj-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <div class="w-10 h-10 rounded-xl bg-white border border-sand-200 group-hover:bg-emerald-deep group-hover:text-white text-emerald-deep flex items-center justify-center mb-4 transition-colors">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                </div>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900">Limpeza & Renovação Facial</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Extração profunda, poros limpos, hidratação e rotina home care.</p>
+                            </button>
+
+                            <button type="button" data-objective="corporal" class="quiz-obj-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <div class="w-10 h-10 rounded-xl bg-white border border-sand-200 group-hover:bg-emerald-deep group-hover:text-white text-emerald-deep flex items-center justify-center mb-4 transition-colors">
+                                    <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                                </div>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900">Tratamento Corporal</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Drenagem, modelagem, redução de retenção e cuidados para o corpo.</p>
+                            </button>
+
+                            <button type="button" data-objective="bronze" class="quiz-obj-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <div class="w-10 h-10 rounded-xl bg-white border border-sand-200 group-hover:bg-emerald-deep group-hover:text-white text-emerald-deep flex items-center justify-center mb-4 transition-colors">
+                                    <i data-lucide="sun" class="w-5 h-5"></i>
+                                </div>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900">Bronzeamento & Luminosidade</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Tom dourado uniforme, seguro e pele hidratada com viço saudável.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 2: Tipo de Rotina -->
+                    <div id="quiz-step-2" class="hidden space-y-6">
+                        <div class="flex items-center justify-center">
+                            <button type="button" id="quiz-back-btn" class="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-500 hover:text-emerald-deep transition-colors">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                <span>Voltar ao passo anterior</span>
+                            </button>
+                        </div>
+                        <p class="text-center font-serif text-2xl text-charcoal-900">Como você descreve a sua rotina de autocuidado atual?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button type="button" data-routine="pratica" class="quiz-routine-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">Perfil 01</span>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900 mt-1">Rotina Corrida & Prática</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Busco resultados visíveis com passos simples e objetivos no dia a dia.</p>
+                            </button>
+
+                            <button type="button" data-routine="completa" class="quiz-routine-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">Perfil 02</span>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900 mt-1">Cuidado Contínuo & Home Care</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Gosto de seguir um cronograma na clínica aliado aos produtos certos em casa.</p>
+                            </button>
+
+                            <button type="button" data-routine="evento" class="quiz-routine-btn group text-left p-6 rounded-2xl border border-sand-200 bg-sand-50/70 hover:bg-white hover:border-emerald-deep hover:shadow-card transition-all duration-300">
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-deep">Perfil 03</span>
+                                <p class="font-serif text-xl font-semibold text-charcoal-900 mt-1">Preparação & Bem-Estar</p>
+                                <p class="text-xs text-charcoal-500 mt-1.5 leading-relaxed">Quero renovar a autoestima, relaxar ou me preparar para uma ocasião especial.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RESULTADO DO QUIZ -->
+                    <div id="quiz-result-box" class="hidden bg-sand-50 rounded-3xl p-7 sm:p-10 border border-sand-200">
+                        <!-- Preenchido via JS -->
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. SOBRE A ELÁDIA & ESTRUTURA BEL COL
+        ====================================================================== -->
+        <section id="sobre" class="py-24 lg:py-32 bg-white scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Coluna Visual (5 colunas) -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="rounded-[2rem] overflow-hidden bg-sand-100 aspect-[4/5] border border-sand-200 shadow-soft">
+                            <img 
+                                src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.src='https://placehold.co/800x1000/E8E0D2/0F4C45?text=Eladia+Estetica+Londrina'"
+                                alt="Atendimento humanizado na Eládia Estética em Londrina" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+
+                        <!-- Selos Inclusivos e Empreendedorismo -->
+                        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
+                                <div class="w-9 h-9 rounded-full bg-emerald-light text-emerald-deep flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-charcoal-900">Liderança Feminina</p>
+                                    <p class="text-[11px] text-charcoal-500">Empresa de empreendedoras</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-sand-50 border border-sand-200">
+                                <div class="w-9 h-9 rounded-full bg-emerald-light text-emerald-deep flex items-center justify-center shrink-0">
+                                    <i data-lucide="heart" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-charcoal-900">Espaço Seguro</p>
+                                    <p class="text-[11px] text-charcoal-500">Acolhe a comunidade LGBTQ+</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Narrativa (7 colunas) -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Trajetória & Estrutura</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-medium text-charcoal-900 leading-tight">
+                            Mais de duas décadas dedicadas à saúde da pele e ao bem-estar em Londrina.
+                        </h2>
+                        <p class="text-charcoal-700 font-light leading-relaxed text-base">
+                            Com mais de <strong class="font-medium text-charcoal-900">20 anos de experiência reconhecida em Londrina</strong>, a <strong class="font-medium text-charcoal-900">Eládia Estética</strong> construiu sua reputação sobre pilares inegociáveis: técnica minuciosa, escuta atenta e respeito à individualidade de cada cliente.
+                        </p>
+                        <p class="text-charcoal-700 font-light leading-relaxed text-base">
+                            Aqui, o tratamento não termina quando você sai da maca. Cada sessão inclui avaliação detalhada e <strong class="font-medium text-charcoal-900">orientação personalizada de skincare home care</strong>, indicando exatamente os ativos certos para potencializar e manter a saúde da sua pele em casa.
+                        </p>
+
+                        <!-- Destaque Bel Col Tecnologia Cosmética -->
+                        <div class="p-6 sm:p-8 rounded-3xl bg-sand-50 border border-sand-200 space-y-3 mt-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-deep text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider font-semibold text-emerald-deep">Estrutura & Sinergia Cosmética</p>
+                                    <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Localizada na Bel Col Tecnologia Cosmética</h3>
+                                </div>
+                            </div>
+                            <p class="text-sm text-charcoal-700 font-light leading-relaxed">
+                                Situada na <strong class="font-medium text-charcoal-900">R. Jorge Velho, 649 — Vila Larsen 1</strong>, dentro da estrutura da <strong class="font-medium text-charcoal-900">Bel Col Tecnologia Cosmética</strong>, nossa clínica oferece acesso direto a formulações dermocosméticas de altíssima pureza, bioativos avançados e protocolos rigorosamente testados.
+                            </p>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#localizacao" class="inline-flex items-center gap-2.5 bg-emerald-deep hover:bg-emerald-hover text-white text-sm font-medium px-7 py-4 rounded-full shadow-card transition-all duration-300">
+                                <span>Agendar Atendimento com Eládia</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. SEÇÃO DE AVALIAÇÕES REAIS DO GOOGLE (4,9 ★ • 92 AVALIAÇÕES)
+        ====================================================================== -->
+        <section id="avaliacoes" class="py-24 lg:py-32 bg-sand-50 border-t border-sand-200/70 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <!-- Cabeçalho + Nota Oficial Google -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Prova Social Verificada</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif font-medium text-charcoal-900 mt-3">
+                            O que dizem nossas clientes em Londrina.
+                        </h2>
+                    </div>
+
+                    <div class="inline-flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border border-sand-200 shadow-2xs self-start lg:self-auto">
+                        <div class="text-left">
+                            <div class="flex items-center gap-2">
+                                <span class="font-serif text-3xl font-bold text-charcoal-900">4,9</span>
+                                <div class="flex text-emerald-accent">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs text-charcoal-500 mt-0.5">Baseado em <strong class="text-charcoal-900">92 avaliações</strong> no Google Maps</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pílulas de Destaque Citadas pelos Clientes -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-12">
+                    <span class="text-xs font-medium text-charcoal-500 mr-1">Mais elogiados nas avaliações:</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white border border-sand-200 text-xs font-medium text-emerald-deep shadow-2xs">✦ Limpeza de Pele Profunda</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white border border-sand-200 text-xs font-medium text-emerald-deep shadow-2xs">✦ Dermocosméticos Bel Col</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white border border-sand-200 text-xs font-medium text-emerald-deep shadow-2xs">✦ Estética Corporal</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white border border-sand-200 text-xs font-medium text-emerald-deep shadow-2xs">✦ Bronzeamento</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white border border-sand-200 text-xs font-medium text-emerald-deep shadow-2xs">✦ Ambiente Acolhedor</span>
+                </div>
+
+                <!-- Grid com os 3 Depoimentos Reais do Google Maps -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Depoimento 1: Gelza Franklin -->
+                    <article class="bg-white p-8 rounded-3xl border border-sand-200 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex text-emerald-accent gap-0.5">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-emerald-deep bg-emerald-light px-3 py-1 rounded-full">Google • 5,0</span>
+                            </div>
+                            <p class="font-serif text-xl text-charcoal-900 leading-relaxed italic">
+                                “A melhor esteticista de Londrina, conheço ela há mais de 20 anos. É uma profissional muito dedicada e faz seu atendimento com excelência, e os produtos são os melhores. Super recomendo!”
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-sand-100 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-emerald-deep text-white flex items-center justify-center font-serif font-semibold">GF</div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-900">Gelza Franklin</p>
+                                <p class="text-xs text-charcoal-500">Avaliação verificada no Google</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Depoimento 2: Gisele Fabbris -->
+                    <article class="bg-white p-8 rounded-3xl border border-sand-200 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex text-emerald-accent gap-0.5">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-emerald-deep bg-emerald-light px-3 py-1 rounded-full">Google • 5,0</span>
+                            </div>
+                            <p class="font-serif text-xl text-charcoal-900 leading-relaxed italic">
+                                “O trabalho dela é impecável! Ela não só fez a limpeza de pele mais completa que já fiz, mas também me orientou sobre como cuidar da minha pele em casa e indicou os produtos certos.”
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-sand-100 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-emerald-deep text-white flex items-center justify-center font-serif font-semibold">GF</div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-900">Gisele Fabbris</p>
+                                <p class="text-xs text-charcoal-500">Avaliação verificada no Google</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Depoimento 3: Geane Oliveira Sana -->
+                    <article class="bg-white p-8 rounded-3xl border border-sand-200 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex text-emerald-accent gap-0.5">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <span class="text-[11px] font-medium text-emerald-deep bg-emerald-light px-3 py-1 rounded-full">Local Guide • 5,0</span>
+                            </div>
+                            <p class="font-serif text-xl text-charcoal-900 leading-relaxed italic">
+                                “Ótimo atendimento e produtos de altíssima qualidade! Serviços oferecidos muito bons! Resultado ótimo!!”
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-sand-100 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-emerald-deep text-white flex items-center justify-center font-serif font-semibold">GO</div>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal-900">Geane Oliveira Sana</p>
+                                <p class="text-xs text-charcoal-500">Local Guide • Google Maps</p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. FAQ INTERATIVO (ACCORDION)
+        ====================================================================== -->
+        <section id="faq" class="py-24 lg:py-32 bg-white border-t border-sand-200/70">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10">
+                
+                <div class="text-center mb-14">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Dúvidas Frequentes</span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-medium text-charcoal-900 mt-3">
+                        Informações sobre nossos atendimentos
+                    </h2>
+                </div>
+
+                <div class="space-y-4" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="accordion-item active bg-sand-50 rounded-2xl border border-sand-200 overflow-hidden transition-colors">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 pr-4">Quais produtos são utilizados nos tratamentos da Eládia Estética?</span>
+                            <span class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center shrink-0 text-emerald-deep transition-transform duration-300 accordion-icon rotate-45">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <p class="px-6 pb-6 text-sm sm:text-base text-charcoal-700 font-light leading-relaxed border-t border-sand-200/70 pt-4">
+                                    Utilizamos dermocosméticos de alta performance com foco na linha profissional da <strong class="font-medium text-charcoal-900">Bel Col Tecnologia Cosmética</strong>, reconhecida nacionalmente pela pureza dos bioativos (como colágeno, fatores de crescimento e ácidos renovadores). Além disso, você recebe orientação personalizada de quais produtos usar na sua rotina home care.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="accordion-item bg-sand-50 rounded-2xl border border-sand-200 overflow-hidden transition-colors">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 pr-4">Como funciona a Limpeza de Pele Profunda & Extração Completa?</span>
+                            <span class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center shrink-0 text-emerald-deep transition-transform duration-300 accordion-icon">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <p class="px-6 pb-6 text-sm sm:text-base text-charcoal-700 font-light leading-relaxed border-t border-sand-200/70 pt-4">
+                                    Nosso protocolo inclui higienização, esfoliação enzimática/física suave, emoliência térmica controlada para facilitar a remoção de comedões (cravos) e miliuns sem agredir o tecido, alta frequência bactericida, máscara calmante e revitalizante Bel Col, finalizando com fotoproteção e prescrição para casa.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="accordion-item bg-sand-50 rounded-2xl border border-sand-200 overflow-hidden transition-colors">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 pr-4">Como funciona o agendamento e os horários de atendimento?</span>
+                            <span class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center shrink-0 text-emerald-deep transition-transform duration-300 accordion-icon">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <p class="px-6 pb-6 text-sm sm:text-base text-charcoal-700 font-light leading-relaxed border-t border-sand-200/70 pt-4">
+                                    Atendemos com hora marcada a partir das <strong class="font-medium text-charcoal-900">09:00</strong> em horário comercial para garantir exclusividade e pontualidade a cada paciente. Você pode reservar seu horário diretamente pelo nosso WhatsApp <strong class="font-medium text-charcoal-900">(43) 3323-1234</strong> ou pelo formulário abaixo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="accordion-item bg-sand-50 rounded-2xl border border-sand-200 overflow-hidden transition-colors">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                            <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900 pr-4">Onde exatamente a clínica está localizada em Londrina?</span>
+                            <span class="w-8 h-8 rounded-full bg-white border border-sand-200 flex items-center justify-center shrink-0 text-emerald-deep transition-transform duration-300 accordion-icon">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-inner">
+                                <p class="px-6 pb-6 text-sm sm:text-base text-charcoal-700 font-light leading-relaxed border-t border-sand-200/70 pt-4">
+                                    Estamos na <strong class="font-medium text-charcoal-900">R. Jorge Velho, 649 - Vila Larsen 1, Londrina - PR, CEP 86010-600</strong>, localizados dentro da estrutura da <strong class="font-medium text-charcoal-900">Bel Col Tecnologia Cosmética</strong> (Plus Code: MRHV+8M Vila Larsen 1, Londrina - PR), com fácil acesso.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. SEÇÃO DE LOCALIZAÇÃO & AGENDAMENTO
+        ====================================================================== -->
+        <section id="localizacao" class="py-24 lg:py-32 bg-sand-50 border-t border-sand-200/70 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    
+                    <!-- Formulário Inteligente de Agendamento (7 colunas) -->
+                    <div class="lg:col-span-7 bg-white p-8 sm:p-12 rounded-[2.25rem] border border-sand-200 shadow-soft">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Agendamento com Hora Marcada</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-medium text-charcoal-900 mt-2 mb-3">
+                            Reserve seu horário na Eládia Estética
+                        </h2>
+                        <p class="text-sm text-charcoal-700 font-light mb-8">
+                            Preencha os campos abaixo e envie diretamente para o nosso WhatsApp <strong class="font-medium text-charcoal-900">(43) 3323-1234</strong> ou solicite retorno da nossa equipe.
+                        </p>
+
+                        <form id="booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Seu Nome *</label>
+                                    <input type="text" id="client-name" required placeholder="Ex: Gisele Fabbris" class="w-full px-4 py-3.5 rounded-xl bg-sand-50/60 border border-sand-300 text-sm text-charcoal-900 placeholder-charcoal-500/60 focus:outline-none focus:bg-white focus:border-emerald-deep transition-colors">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">WhatsApp *</label>
+                                    <input type="tel" id="client-phone" required placeholder="(43) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-sand-50/60 border border-sand-300 text-sm text-charcoal-900 placeholder-charcoal-500/60 focus:outline-none focus:bg-white focus:border-emerald-deep transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="treatment-select" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Protocolo de Interesse</label>
+                                    <select id="treatment-select" class="w-full px-4 py-3.5 rounded-xl bg-sand-50/60 border border-sand-300 text-sm text-charcoal-900 focus:outline-none focus:bg-white focus:border-emerald-deep transition-colors">
+                                        <option value="Avaliação Personalizada">Avaliação Personalizada</option>
+                                        <option value="Limpeza de Pele Profunda & Extração Completa">Limpeza de Pele Profunda & Extração Completa</option>
+                                        <option value="Revitalização & Hidratação Facial Avançada">Revitalização & Hidratação Facial Avançada</option>
+                                        <option value="Protocolos Corporais Integrados">Protocolos Corporais Integrados</option>
+                                        <option value="Bronzeamento Natural & Saudável">Bronzeamento Natural & Saudável</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="preferred-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-700 mb-2">Melhor Turno</label>
+                                    <select id="preferred-time" class="w-full px-4 py-3.5 rounded-xl bg-sand-50/60 border border-sand-300 text-sm text-charcoal-900 focus:outline-none focus:bg-white focus:border-emerald-deep transition-colors">
+                                        <option value="Manhã (a partir das 09:00)">Manhã (a partir das 09:00)</option>
+                                        <option value="Tarde (horário comercial)">Tarde (horário comercial)</option>
+                                        <option value="A combinar pelo WhatsApp">A combinar pelo WhatsApp</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Botões de Envio -->
+                            <div class="pt-3 flex flex-col sm:flex-row gap-3.5">
+                                <button type="button" id="direct-whatsapp-submit" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-deep hover:bg-emerald-hover text-white font-medium text-sm px-6 py-4 rounded-full shadow-card transition-all duration-300">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Agendar pelo WhatsApp</span>
+                                </button>
+                                <button type="submit" class="inline-flex items-center justify-center gap-2 bg-sand-50 hover:bg-emerald-light text-emerald-deep border border-emerald-deep/30 font-medium text-sm px-6 py-4 rounded-full transition-all duration-300">
+                                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                    <span>Registrar Solicitação</span>
+                                </button>
+                            </div>
+
+                            <!-- Caixa de Feedback Elegante -->
+                            <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-light border border-emerald-accent/30 text-emerald-deep text-sm flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5 text-emerald-accent"></i>
+                                <div id="form-feedback-text"></div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Card Completo de Endereço & Estrutura Bel Col (5 colunas) -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                        <div class="bg-white p-8 rounded-[2.25rem] border border-sand-200 shadow-soft space-y-6">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-deep">Onde Estamos</span>
+                                <h3 class="text-3xl font-serif font-medium text-charcoal-900 mt-2">
+                                    Eládia Estética
+                                </h3>
+                                <p class="text-xs font-medium text-emerald-deep mt-1">
+                                    Localizado em: Bel Col Tecnologia Cosmética
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-full bg-sand-50 border border-sand-200 flex items-center justify-center text-emerald-deep shrink-0">
+                                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-charcoal-900">Endereço Completo</p>
+                                        <p class="text-sm text-charcoal-700 font-light">R. Jorge Velho, 649 - Vila Larsen 1<br>Londrina - PR, CEP 86010-600</p>
+                                        <p class="text-[11px] text-charcoal-500 mt-1">Plus Code: MRHV+8M Vila Larsen 1, Londrina - PR</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-full bg-sand-50 border border-sand-200 flex items-center justify-center text-emerald-deep shrink-0">
+                                        <i data-lucide="clock" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-charcoal-900">Horário de Atendimento</p>
+                                        <p class="text-sm text-charcoal-700 font-light">Atendimento comercial a partir das 09:00<br>Sessões exclusivas com hora marcada</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-10 h-10 rounded-full bg-sand-50 border border-sand-200 flex items-center justify-center text-emerald-deep shrink-0">
+                                        <i data-lucide="phone" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-charcoal-900">Telefone & WhatsApp</p>
+                                        <p class="text-sm text-charcoal-700 font-light">(43) 3323-1234</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botões de Ação Direta: Google Maps e Ligar -->
+                            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a href="https://www.google.com/maps/search/?api=1&query=R.+Jorge+Velho,+649+-+Vila+Larsen+1,+Londrina+-+PR,+86010-600" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-deep hover:bg-emerald-hover text-white text-xs font-medium px-4 py-3.5 rounded-full transition-colors">
+                                    <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                                    <span>Abrir no Google Maps</span>
+                                </a>
+                                <a href="tel:+554333231234" class="inline-flex items-center justify-center gap-2 bg-sand-50 hover:bg-sand-100 text-charcoal-900 border border-sand-300 text-xs font-medium px-4 py-3.5 rounded-full transition-colors">
+                                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-emerald-deep"></i>
+                                    <span>Ligar (43) 3323-1234</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Estilizado Vila Larsen 1 - Londrina -->
+                        <div class="relative rounded-3xl overflow-hidden border border-sand-200 bg-sand-100 h-48 shadow-soft">
+                            <svg class="w-full h-full object-cover" viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="600" height="240" fill="#F4F0E8"/>
+                                <path d="M-20 65 L620 115" stroke="#FFFFFF" stroke-width="14"/>
+                                <path d="M-20 175 L620 145" stroke="#FFFFFF" stroke-width="10"/>
+                                <path d="M180 -10 L140 250" stroke="#FFFFFF" stroke-width="12"/>
+                                <path d="M360 -10 L330 250" stroke="#FFFFFF" stroke-width="16"/>
+                                <rect x="200" y="20" width="110" height="50" rx="14" fill="#E6F2F0"/>
+                                <text x="205" y="96" fill="#78716C" font-size="10" font-family="Plus Jakarta Sans" transform="rotate(4 205 96)">R. Jorge Velho, 649 • Vila Larsen 1</text>
+                            </svg>
+
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="relative flex flex-col items-center">
+                                    <span class="animate-ping absolute inline-flex h-10 w-10 rounded-full bg-emerald-accent opacity-30"></span>
+                                    <div class="relative bg-emerald-deep text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-white/40">
+                                        <span class="font-serif font-semibold tracking-wider text-sm">Eládia Estética</span>
+                                        <span class="text-[10px] text-white/85">• Bel Col</span>
+                                    </div>
+                                    <div class="w-2.5 h-2.5 bg-emerald-deep rotate-45 -mt-1.5"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         9. FOOTER COMPLETO & BOTÃO FLUTUANTE WHATSAPP
+    ====================================================================== -->
+    <footer class="bg-charcoal-900 text-sand-100 pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                
+                <!-- Coluna Marca & Selos Inclusivos -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center">
+                            <span class="font-serif text-2xl font-semibold text-white">E</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-serif text-2xl tracking-[0.14em] font-semibold text-white leading-none">ELÁDIA ESTÉTICA</span>
+                            <span class="text-[9px] uppercase tracking-[0.22em] text-sand-300 mt-1">Centro de Saúde e Beleza • Londrina - PR</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-sand-300/80 font-light leading-relaxed max-w-md">
+                        Mais de 20 anos de excelência em estética facial, corporal, bronzeamento e consultoria home care com dermocosméticos Bel Col Tecnologia Cosmética.
+                    </p>
+
+                    <!-- Selos Discretos de Valores -->
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs text-sand-100">
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-accent"></i>
+                            <span>Empresa de empreendedoras</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs text-sand-100">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 text-emerald-accent"></i>
+                            <span>Acolhe a comunidade LGBTQ+</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="lg:col-span-3 space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white">Protocolos</p>
+                    <ul class="space-y-2.5 text-sm text-sand-300/80 font-light">
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Limpeza de Pele Profunda</a></li>
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Revitalização & Hidratação Facial</a></li>
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Protocolos Corporais Integrados</a></li>
+                        <li><a href="#tratamentos" class="hover:text-white transition-colors">Bronzeamento Natural & Saudável</a></li>
+                        <li><a href="#simulador" class="hover:text-white transition-colors">Simulador de Protocolo Ideal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato & Endereço -->
+                <div class="lg:col-span-4 space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white">Contato & Localização</p>
+                    <p class="text-sm text-sand-300/80 font-light leading-relaxed">
+                        R. Jorge Velho, 649 - Vila Larsen 1<br>
+                        Londrina - PR, 86010-600<br>
+                        <span class="text-sand-200 font-normal">Localizado em: Bel Col Tecnologia Cosmética</span>
+                    </p>
+                    <p class="text-sm text-sand-300/80 font-light">
+                        Telefone / WhatsApp: <a href="tel:+554333231234" class="text-white hover:underline">(43) 3323-1234</a><br>
+                        Atendimento a partir das 09:00
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sand-300/60">
+                <p>© 2026 Eládia Estética — Centro de Saúde e Beleza em Londrina - PR. Todos os direitos reservados.</p>
+                <p>Nota 4,9 ★ (92 avaliações no Google Maps)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp (+55 43 3323-1234) -->
+    <a href="https://wa.me/554333231234?text=Ol%C3%A1%2C%20El%C3%A1dia!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20El%C3%A1dia%20Est%C3%A9tica." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp com Eládia Estética" class="fixed bottom-6 right-6 z-40 group flex items-center gap-3 bg-emerald-deep hover:bg-emerald-hover text-white pl-4 pr-5 py-3.5 rounded-full shadow-float border border-white/15 transition-all duration-300 hover:scale-105">
+        <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-accent opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-accent"></span>
+        </span>
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="hidden sm:inline text-xs font-medium tracking-wide">WhatsApp (43) 3323-1234</span>
+    </a>
+
+    <!-- =====================================================================
+         MODAL DETALHADO DE PROCEDIMENTO
+    ====================================================================== -->
+    <div id="treatment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal-900/60 backdrop-blur-xs transition-opacity">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-sand-200 transform transition-all" id="modal-panel">
+            <!-- Cabeçalho Modal -->
+            <div class="relative h-56 sm:h-64 bg-sand-200">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/75 via-charcoal-900/20 to-transparent"></div>
+                <button id="close-modal-btn" aria-label="Fechar janela" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-charcoal-900 flex items-center justify-center shadow-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-5 left-6 right-6 text-white">
+                    <span id="modal-category" class="text-[10px] uppercase tracking-[0.2em] bg-emerald-deep/90 px-3 py-1 rounded-full">Categoria</span>
+                    <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl font-medium mt-2">Título do Tratamento</h3>
+                </div>
+            </div>
+
+            <!-- Corpo Modal -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <p id="modal-description" class="text-sm sm:text-base text-charcoal-700 font-light leading-relaxed"></p>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 p-4 rounded-2xl bg-sand-50 border border-sand-200">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-charcoal-500">Duração Média</p>
+                        <p id="modal-duration" class="text-xs sm:text-sm font-semibold text-charcoal-900 mt-1"></p>
+                    </div>
+                    <div class="border-l border-sand-200 pl-3 sm:pl-4">
+                        <p class="text-[11px] uppercase tracking-wider text-charcoal-500">Cosméticos</p>
+                        <p id="modal-cosmetics" class="text-xs sm:text-sm font-semibold text-charcoal-900 mt-1"></p>
+                    </div>
+                    <div class="border-l border-sand-200 pl-3 sm:pl-4">
+                        <p class="text-[11px] uppercase tracking-wider text-charcoal-500">Benefício Chave</p>
+                        <p id="modal-highlight" class="text-xs sm:text-sm font-semibold text-emerald-deep mt-1"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-charcoal-900 mb-2.5">Indicações & Benefícios</p>
+                    <ul id="modal-indications" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-charcoal-700"></ul>
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button id="modal-book-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-deep hover:bg-emerald-hover text-white font-medium text-sm px-6 py-3.5 rounded-full transition-colors">
+                        <span>Agendar este protocolo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                    <button id="modal-cancel-btn" type="button" class="px-6 py-3.5 rounded-full border border-sand-300 text-sm font-medium text-charcoal-700 hover:bg-sand-50 transition-colors">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERATIVO
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            // -----------------------------------------------------------------
+            // 1. CATÁLOGO REAL DA ELÁDIA ESTÉTICA
+            // -----------------------------------------------------------------
+            const treatmentsData = [
+                {
+                    id: 'limpeza-pele-profunda',
+                    title: 'Limpeza de Pele Profunda & Extração Completa',
+                    category: 'facial',
+                    categoryLabel: 'Facial • Carro-Chefe',
+                    duration: '60 a 90 min',
+                    cosmetics: 'Bel Col Tecnologia',
+                    highlight: 'Consultoria Home Care',
+                    shortDesc: 'Higienização minuciosa, extração completa de comedões e impurezas com dermocosméticos Bel Col e orientação personalizada de cuidados em casa.',
+                    fullDesc: 'Reconhecida nas avaliações de nossas clientes como a limpeza de pele mais completa de Londrina. O protocolo associa emoliência segura, extração manual minuciosa sem marcas, ação calmante e cicatrizante com bioativos Bel Col e orientação individualizada dos produtos ideais para sua rotina home care.',
+                    indications: ['Remoção profunda de cravos e miliuns', 'Controle de oleosidade e poros dilatados', 'Prevenção de acne e renovação celular', 'Prescrição personalizada de home care'],
+                    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 'revitalizacao-facial',
+                    title: 'Revitalização & Hidratação Facial Avançada',
+                    category: 'facial',
+                    categoryLabel: 'Facial • Alta Tecnologia',
+                    duration: '50 a 60 min',
+                    cosmetics: 'Bioativos Bel Col',
+                    highlight: 'Viço & Firmeza',
+                    shortDesc: 'Reposição intensiva de colágeno, ácido hialurônico e antioxidantes para devolver luminosidade, elasticidade e maciez imediata à pele.',
+                    fullDesc: 'Protocolo facial desenvolvido para peles desvitalizadas, ressecadas ou expostas ao estresse urbano. Utiliza ativos concentrados da Bel Col Tecnologia Cosmética para restaurar a barreira cutânea, suavizar linhas finas e promover viço saudável desde a primeira sessão.',
+                    indications: ['Pele opaca, cansada ou desidratada', 'Suavização de linhas finas', 'Estímulo de colágeno e elasticidade', 'Preparação da pele para eventos'],
+                    image: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 'protocolos-corporais',
+                    title: 'Protocolos Corporais Integrados',
+                    category: 'corporal',
+                    categoryLabel: 'Corporal • Todo o Corpo',
+                    duration: '60 min',
+                    cosmetics: 'Dermocosméticos Corporais',
+                    highlight: 'Contorno & Leveza',
+                    shortDesc: 'Tratamentos personalizados para todo o corpo unindo drenagem linfática, massagem modeladora e ativos firmadores de alta performance.',
+                    fullDesc: 'Abordagem completa para o cuidado corporal. Combinamos manobras manuais terapêuticas e estéticas com dermocosméticos corporais de alta permeação para reduzir retenção de líquidos, melhorar a circulação, suavizar o aspecto da celulite e redefinir o contorno corporal.',
+                    indications: ['Retenção de líquidos e inchaço', 'Modelagem e definição de silhueta', 'Melhora da textura e firmeza da pele', 'Bem-estar físico e relaxamento'],
+                    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80'
+                },
+                {
+                    id: 'bronzeamento-natural',
+                    title: 'Bronzeamento Natural & Saudável',
+                    category: 'bronze',
+                    categoryLabel: 'Bronze & Bem-Estar',
+                    duration: '45 a 60 min',
+                    cosmetics: 'Ativos Hidratantes',
+                    highlight: 'Tom Dourado Uniforme',
+                    shortDesc: 'Protocolo seguro e cuidadosamente acompanhado para conquistar um tom dourado luminoso, uniforme e com hidratação profunda da pele.',
+                    fullDesc: 'Realizado com total atenção à saúde cutânea e preparação prévia da pele, nosso protocolo de bronzeamento proporciona tonalidade dourada natural, sem manchas e com acabamento uniforme, mantendo a pele nutrida e radiante.',
+                    indications: ['Tom dourado uniforme e natural', 'Preparação e hidratação profunda da pele', 'Realce da luminosidade corporal', 'Atendimento individualizado e seguro'],
+                    image: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80'
+                }
+            ];
+
+            // -----------------------------------------------------------------
+            // 2. RENDERIZAÇÃO E FILTRO DO CATÁLOGO DE TRATAMENTOS
+            // -----------------------------------------------------------------
+            const treatmentsGrid = document.getElementById('treatments-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderTreatments(filter = 'todos') {
+                const filtered = filter === 'todos' 
+                    ? treatmentsData 
+                    : treatmentsData.filter(item => item.category === filter);
+
+                treatmentsGrid.innerHTML = filtered.map(item => `
+                    <article class="group bg-sand-50 rounded-3xl border border-sand-200/90 overflow-hidden flex flex-col justify-between hover:bg-white hover:shadow-card hover:border-emerald-deep/30 transition-all duration-500">
+                        <div>
+                            <div class="relative h-60 overflow-hidden bg-sand-200">
+                                <img 
+                                    src="${item.image}" 
+                                    onerror="this.src='https://placehold.co/800x500/E8E0D2/0F4C45?text=${encodeURIComponent(item.title)}'"
+                                    alt="${item.title}" 
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                >
+                                <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-xs text-emerald-deep text-[11px] font-semibold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-2xs">
+                                    ${item.categoryLabel}
+                                </span>
+                            </div>
+
+                            <div class="p-7 pb-4">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900 group-hover:text-emerald-deep transition-colors">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-sm text-charcoal-700 font-light leading-relaxed mt-3">
+                                    ${item.shortDesc}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-7 pb-7 pt-3 space-y-5">
+                            <div class="flex items-center justify-between text-xs text-charcoal-500 pt-4 border-t border-sand-200/80">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-deep"></i>
+                                    Sessão: <strong class="text-charcoal-900 font-medium">${item.duration}</strong>
+                                </span>
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-deep"></i>
+                                    <strong class="text-charcoal-900 font-medium">${item.highlight}</strong>
+                                </span>
+                            </div>
+
+                            <button 
+                                type="button" 
+                                data-id="${item.id}" 
+                                class="open-modal-btn w-full flex items-center justify-between px-5 py-3.5 rounded-full bg-white group-hover:bg-emerald-deep text-charcoal-900 group-hover:text-white border border-sand-300 group-hover:border-emerald-deep text-xs font-semibold uppercase tracking-wider transition-all duration-300"
+                            >
+                                <span>Ver detalhes & Agendar</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `).join('');
+
+                lucide.createIcons();
+                attachModalListeners();
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-emerald-deep', 'text-white', 'shadow-xs');
+                        b.classList.add('text-charcoal-700');
+                    });
+                    btn.classList.add('bg-emerald-deep', 'text-white', 'shadow-xs');
+                    btn.classList.remove('text-charcoal-700');
+                    renderTreatments(btn.dataset.filter);
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 3. MODAL DE DETALHES DO PROCEDIMENTO
+            // -----------------------------------------------------------------
+            const modal = document.getElementById('treatment-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalCancelBtn = document.getElementById('modal-cancel-btn');
+            const modalBookBtn = document.getElementById('modal-book-btn');
+            let currentModalTreatment = '';
+
+            function openTreatmentModal(id) {
+                const item = treatmentsData.find(t => t.id === id);
+                if (!item) return;
+
+                currentModalTreatment = item.title;
+                document.getElementById('modal-img').src = item.image;
+                document.getElementById('modal-img').alt = item.title;
+                document.getElementById('modal-category').textContent = item.categoryLabel;
+                document.getElementById('modal-title').textContent = item.title;
+                document.getElementById('modal-description').textContent = item.fullDesc;
+                document.getElementById('modal-duration').textContent = item.duration;
+                document.getElementById('modal-cosmetics').textContent = item.cosmetics;
+                document.getElementById('modal-highlight').textContent = item.highlight;
+
+                const indicationsList = document.getElementById('modal-indications');
+                indicationsList.innerHTML = item.indications.map(ind => `
+                    <li class="flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-accent shrink-0"></span>
+                        <span>${ind}</span>
+                    </li>
+                `).join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeTreatmentModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            function attachModalListeners() {
+                document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                    btn.addEventListener('click', () => openTreatmentModal(btn.dataset.id));
+                });
+            }
+
+            closeModalBtn.addEventListener('click', closeTreatmentModal);
+            modalCancelBtn.addEventListener('click', closeTreatmentModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeTreatmentModal();
+            });
+
+            modalBookBtn.addEventListener('click', () => {
+                closeTreatmentModal();
+                preselectAndScroll(currentModalTreatment);
+            });
+
+            function preselectAndScroll(treatmentName) {
+                const selectEl = document.getElementById('treatment-select');
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === treatmentName) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+                document.getElementById('localizacao').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            renderTreatments('todos');
+
+            // -----------------------------------------------------------------
+            // 4. SIMULADOR INTERATIVO DE PROTOCOLO (QUIZ DE 2 PASSOS)
+            // -----------------------------------------------------------------
+            let selectedObjective = '';
+            let selectedRoutine = '';
+
+            const step1El = document.getElementById('quiz-step-1');
+            const step2El = document.getElementById('quiz-step-2');
+            const resultBoxEl = document.getElementById('quiz-result-box');
+            const stepLabelEl = document.getElementById('quiz-step-label');
+            const percentEl = document.getElementById('quiz-percent');
+            const progressBarEl = document.getElementById('quiz-progress-bar');
+
+            const quizRecommendations = {
+                facial: {
+                    pratica: {
+                        badge: 'Recomendação Eládia Estética • Facial',
+                        title: 'Limpeza de Pele Profunda & Extração Completa',
+                        desc: 'Ideal para quem busca renovação imediata da pele com extração minuciosa e ativos Bel Col, acompanhada de uma rotina home care enxuta e altamente eficaz.',
+                        benefits: ['Extração completa de cravos e impurezas sem agredir a pele', 'Dermocosméticos Bel Col de alta permeação', 'Orientação prática dos produtos certos para usar em casa'],
+                        selectValue: 'Limpeza de Pele Profunda & Extração Completa'
+                    },
+                    completa: {
+                        badge: 'Recomendação Eládia Estética • Facial Completo',
+                        title: 'Limpeza Profunda + Revitalização Facial Avançada',
+                        desc: 'A combinação perfeita para desobstruir os poros e repor colágeno e hidratação intensa, potencializada pelo acompanhamento contínuo de home care.',
+                        benefits: ['Pele profundamente limpa, equilibrada e luminosa', 'Reposição intensiva de nutrientes e antioxidantes', 'Plano personalizado de skincare diário indicado pela Eládia'],
+                        selectValue: 'Revitalização & Hidratação Facial Avançada'
+                    },
+                    evento: {
+                        badge: 'Recomendação Eládia Estética • Glow Imediato',
+                        title: 'Revitalização & Hidratação Facial Avançada',
+                        desc: 'Protocolo focado em devolver viço acetinado, maciez e uniformidade imediata para você se sentir radiante em qualquer ocasião.',
+                        benefits: ['Luminosidade e hidratação profunda imediata', 'Textura uniforme e toque aveludado', 'Bioativos Bel Col calmantes e revitalizantes'],
+                        selectValue: 'Revitalização & Hidratação Facial Avançada'
+                    }
+                },
+                corporal: {
+                    pratica: {
+                        badge: 'Recomendação Eládia Estética • Corporal',
+                        title: 'Protocolos Corporais Integrados (Drenagem & Leveza)',
+                        desc: 'Sessões direcionadas para desinchar, ativar a circulação e proporcionar sensação imediata de bem-estar e leveza corporal.',
+                        benefits: ['Redução rápida de retenção de líquidos', 'Ativação circulatória e relaxamento muscular', 'Dermocosméticos corporais de alta performance'],
+                        selectValue: 'Protocolos Corporais Integrados'
+                    },
+                    completa: {
+                        badge: 'Recomendação Eládia Estética • Corporal Contínuo',
+                        title: 'Protocolos Corporais Integrados (Modelagem & Firmeza)',
+                        desc: 'Plano estruturado para todo o corpo unindo técnicas manuais especializadas e bioativos firmadores para contorno e qualidade da pele.',
+                        benefits: ['Melhora visível do contorno e textura corporal', 'Tratamento personalizado conforme as áreas desejadas', 'Acompanhamento próximo em cada etapa'],
+                        selectValue: 'Protocolos Corporais Integrados'
+                    },
+                    evento: {
+                        badge: 'Recomendação Eládia Estética • Bem-Estar Total',
+                        title: 'Protocolos Corporais Integrados + Renovação',
+                        desc: 'Experiência completa de autocuidado para esculpir o contorno corporal, reduzir medidas por retenção e renovar as energias.',
+                        benefits: ['Sensação imediata de leveza e contorno definido', 'Ambiente acolhedor e atendimento individualizado', 'Resultados perceptíveis desde a primeira sessão'],
+                        selectValue: 'Protocolos Corporais Integrados'
+                    }
+                },
+                bronze: {
+                    pratica: {
+                        badge: 'Recomendação Eládia Estética • Bronzeamento',
+                        title: 'Bronzeamento Natural & Saudável',
+                        desc: 'Protocolo prático e seguro para conquistar um tom dourado natural e uniforme com total cuidado à hidratação da sua pele.',
+                        benefits: ['Tonalidade dourada uniforme e sem manchas', 'Ativos hidratantes que prolongam o bronzeado', 'Acompanhamento profissional atento em toda a sessão'],
+                        selectValue: 'Bronzeamento Natural & Saudável'
+                    },
+                    completa: {
+                        badge: 'Recomendação Eládia Estética • Bronze & Nutrição',
+                        title: 'Bronzeamento Natural & Saudável + Hidratação',
+                        desc: 'Preparamos e nutrimos a pele antes e depois do bronzeamento para garantir durabilidade, viço luminoso e maciez prolongada.',
+                        benefits: ['Preparação cutânea para fixação uniforme', 'Pele nutrida, macia e com brilho saudável', 'Dicas de manutenção home care'],
+                        selectValue: 'Bronzeamento Natural & Saudável'
+                    },
+                    evento: {
+                        badge: 'Recomendação Eládia Estética • Pele Radiante',
+                        title: 'Bronzeamento Natural & Saudável',
+                        desc: 'Ideal para realçar sua beleza com um bronzeado elegante, natural e saudável para viagens, festas ou momentos especiais.',
+                        benefits: ['Acabamento natural que valoriza todos os tons de pele', 'Procedimento seguro e personalizado', 'Resultado luminoso e uniforme'],
+                        selectValue: 'Bronzeamento Natural & Saudável'
+                    }
+                }
+            };
+
+            document.querySelectorAll('.quiz-obj-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedObjective = btn.dataset.objective;
+                    step1El.classList.add('hidden');
+                    step2El.classList.remove('hidden');
+                    stepLabelEl.textContent = 'Passo 2 de 2: Sua rotina de autocuidado';
+                    percentEl.textContent = '100%';
+                    progressBarEl.style.width = '100%';
+                });
+            });
+
+            document.getElementById('quiz-back-btn').addEventListener('click', () => {
+                step2El.classList.add('hidden');
+                resultBoxEl.classList.add('hidden');
+                step1El.classList.remove('hidden');
+                stepLabelEl.textContent = 'Passo 1 de 2: Seu objetivo principal';
+                percentEl.textContent = '50%';
+                progressBarEl.style.width = '50%';
+            });
+
+            document.querySelectorAll('.quiz-routine-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedRoutine = btn.dataset.routine;
+                    const rec = quizRecommendations[selectedObjective][selectedRoutine];
+                    
+                    step2El.classList.add('hidden');
+                    resultBoxEl.classList.remove('hidden');
+                    stepLabelEl.textContent = 'Resultado Personalizado';
+
+                    resultBoxEl.innerHTML = `
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-8 space-y-4">
+                                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-emerald-deep bg-emerald-light px-3.5 py-1 rounded-full">
+                                    ${rec.badge}
+                                </span>
+                                <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-charcoal-900">
+                                    ${rec.title}
+                                </h3>
+                                <p class="text-sm sm:text-base text-charcoal-700 font-light">
+                                    ${rec.desc}
+                                </p>
+                                <ul class="space-y-2 pt-2">
+                                    ${rec.benefits.map(b => `
+                                        <li class="flex items-start gap-2.5 text-sm text-charcoal-900">
+                                            <i data-lucide="check" class="w-4 h-4 text-emerald-accent shrink-0 mt-0.5"></i>
+                                            <span>${b}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-sand-200 flex flex-col justify-between space-y-4">
+                                <p class="text-xs text-charcoal-500 leading-relaxed">
+                                    Agende sua avaliação com a Eládia na <strong class="text-charcoal-900">Vila Larsen 1, Londrina</strong> para iniciar seu protocolo.
+                                </p>
+                                <button type="button" id="quiz-book-cta" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-deep hover:bg-emerald-hover text-white text-xs font-semibold uppercase tracking-wider px-5 py-3.5 rounded-full transition-colors">
+                                    <span>Agendar este Protocolo</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="quiz-restart-btn" class="w-full text-xs font-medium text-charcoal-500 hover:text-emerald-deep py-1 transition-colors">
+                                    Refazer simulação
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    lucide.createIcons();
+
+                    document.getElementById('quiz-book-cta').addEventListener('click', () => {
+                        preselectAndScroll(rec.selectValue);
+                    });
+
+                    document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+                        resultBoxEl.classList.add('hidden');
+                        step1El.classList.remove('hidden');
+                        stepLabelEl.textContent = 'Passo 1 de 2: Seu objetivo principal';
+                        percentEl.textContent = '50%';
+                        progressBarEl.style.width = '50%';
+                    });
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 5. ACCORDION DE FAQ INTERATIVO
+            // -----------------------------------------------------------------
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const trigger = item.querySelector('.accordion-trigger');
+                trigger.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('active');
+                    
+                    accordionItems.forEach(el => {
+                        el.classList.remove('active');
+                        el.querySelector('.accordion-icon').classList.remove('rotate-45');
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add('active');
+                        item.querySelector('.accordion-icon').classList.add('rotate-45');
+                    }
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 6. MENU MOBILE TOGGLE
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // -----------------------------------------------------------------
+            // 7. FORMULÁRIO DE AGENDAMENTO & INTEGRAÇÃO WHATSAPP (+55 43 3323-1234)
+            // -----------------------------------------------------------------
+            const bookingForm = document.getElementById('booking-form');
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackText = document.getElementById('form-feedback-text');
+            const directWhatsappBtn = document.getElementById('direct-whatsapp-submit');
+
+            const phoneInput = document.getElementById('client-phone');
+            phoneInput.addEventListener('input', (e) => {
+                let x = e.target.value.replace(/\D/g, '').match(/(\d{0,2})(\d{0,5})(\d{0,4})/);
+                e.target.value = !x[2] ? x[1] : '(' + x[1] + ') ' + x[2] + (x[3] ? '-' + x[3] : '');
+            });
+
+            function getFormSummary() {
+                const name = document.getElementById('client-name').value.trim();
+                const phone = document.getElementById('client-phone').value.trim();
+                const treatment = document.getElementById('treatment-select').value;
+                const time = document.getElementById('preferred-time').value;
+                return { name, phone, treatment, time };
+            }
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { name, treatment, time } = getFormSummary();
+
+                feedbackText.innerHTML = `
+                    <p class="font-semibold">Solicitação registrada com carinho, ${name}!</p>
+                    <p class="mt-1 text-xs leading-relaxed">Recebemos seu interesse em <strong>${treatment}</strong> (${time}). Para confirmação imediata, você também pode falar conosco pelo WhatsApp <strong>(43) 3323-1234</strong>.</p>
+                `;
+                feedbackBox.classList.remove('hidden');
+                bookingForm.reset();
+            });
+
+            directWhatsappBtn.addEventListener('click', () => {
+                const { name, treatment, time } = getFormSummary();
+                const greeting = name ? `Olá, Eládia! Meu nome é *${name}*.` : 'Olá, Eládia!';
+                const message = `${greeting} Gostaria de agendar um horário na *Eládia Estética* (Londrina - PR).\n\n• *Protocolo:* ${treatment}\n• *Turno de preferência:* ${time}`;
+                
+                const waUrl = `https://wa.me/554333231234?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+        });
+    </script>
+</body>
+</html>
